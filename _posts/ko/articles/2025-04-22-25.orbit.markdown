@@ -1,7 +1,7 @@
 ---
 layout: post
 title: 인공위성의 궤도(LEO, GEO)와 방사선 평가
-description: LEO, GEO, GTO 등 다양한 인공위성 궤도에 따른 방사선 환경과 방사선 내성 평가 항목(TID, SEE, GCR, SPE 등)을 비교 분석합니다. 궤도별 주요 방사선원과 차폐 필요성까지 상세히 설명합니다.
+description: ESA, NASA, NOAA, ECSS 자료를 바탕으로 LEO, VLEO, MEO, GEO, GTO의 방사선 환경과 TID, 변위 손상, SEE의 평가 기준을 설명합니다.
 date: 2025-03-11 00:00:00 +0900
 category: article
 lang: ko
@@ -10,105 +10,117 @@ sub_category: Space Environment & Space-Grade Electronics
 order: 3006
 ---
 
+위성의 방사선 시험 조건은 궤도 이름만으로 정할 수 없습니다. 같은 저궤도라도 고도와 경사각에 따라 통과하는 방사선 환경이 다릅니다. 실제 평가에서는 발사 후 전이 구간부터 임무 종료까지의 궤적, 각 구간의 체류 시간, 차폐 재료와 두께, 부품의 배치와 민감도를 함께 고려합니다. [NASA 임무 방사선 모델링 보고서][nasa-model] · [ECSS 방사선 내성 보증 표준][ecss-rha]
+
 # LEO (Low Earth Orbit) - 지구 저궤도
-LEO는 지표로부터 약 2,000km 이하의 고도에 형성된 궤도로, 지구 대기권과 밴 앨런대(Van Allen belts) 사이에 위치합니다.
-이 궤도는 태양 양성자(Solar Protons) 및 은하 우주선(Galactic Cosmic Rays, GCR)의 영향은 비교적 적지만, 밴 앨런대의 트랩된 방사선 영향을 크게 받습니다.
-LEO는 통신, 기상 관측, 과학 탐사 등 다양한 분야에서 폭넓게 활용되며, 현재 운용 중인 대부분의 위성이 이 궤도에 있습니다.
-지구와 가까운 거리 덕분에 고해상도 영상 촬영이 가능하고, 임무 기간은 보통 2~5년입니다. 대표적으로 국제우주정거장(ISS)도 LEO에 위치하며, 약 시속 27,744km의 속도로 하루 15.7회 지구를 공전합니다.
-COTS(Commercial Off-The-Shelf) 부품을 사용할 수 있을 정도로 방사선 환경이 비교적 안정적이기 때문에, 저비용 대량 발사를 통한 위성망 구축(Mega Constellation)에 적합한 궤도입니다.
+
+LEO는 일반적으로 지표면에서 약 2,000 km 이하인 궤도입니다. 지구 관측, 위성 통신, 과학 임무 등에 쓰이며 국제우주정거장(ISS)도 LEO를 비행합니다. [ESA 궤도 안내][esa-orbits]
+
+LEO에서는 지구 자기장이 일부 태양 고에너지 입자와 은하우주선의 유입을 줄이지만, 그 효과는 위도와 입자 에너지 등에 따라 달라집니다. 남대서양 이상대(SAA)에서는 내측 방사선대의 포획 양성자가 상대적으로 낮은 고도까지 내려오므로, 이 구간을 지나는 위성에서 피폭이 증가할 수 있습니다. 극지방 통과 때는 자기장 차폐 효과가 상대적으로 작아 태양 고에너지 입자의 영향도 고려해야 합니다. 따라서 LEO라는 사실만으로 상업용 부품(COTS)의 사용 적합성을 판단하기는 어렵습니다. [NASA 우주 방사선 안내][nasa-radiation] · [NASA 임무 방사선 모델링 보고서][nasa-model]
 
 ### VLEO (Very Low Earth Orbit) - 초저궤도
-VLEO는 고도 약 180~400km에 위치한 매우 낮은 지구 궤도입니다.
-지구에 매우 가까워 고정밀 영상 촬영 및 통신 지연 감소에 유리하지만, 대기 저항으로 인해 추진체 연료 소모가 크고 수명이 짧은 단점이 있습니다.
-트랩된 방사선은 거의 존재하지 않으며, 주요 방사선원은 태양 양성자(Solar Protons)입니다.
 
-# MEO (Middle Earth Orbit)
-MEO는 고도 약 2,000 km ~ 35,786 km에 위치한 궤도입니다.
-궤도 주기는 약 2~24시간으로 일반적으로 10~12시간 전후입니다.
-GEO 대비 통신 지연이 낮아 실시간 통신에 유리하고, LEO 대비 커버리지가 넓고 비교적 적은 수의 위성으로 운용이 가능합니다.
-하지만 Van Allen belt에 위치하고 있어 더 많은 방사선에 노출되므로 소자 설계 시 방사선 내성 설계가 필수적입니다.
-GPS등 항법 위성이 이 궤도를 사용하고 있습니다.
+ESA는 약 450 km보다 낮은 고도를 초저궤도로 설명합니다. 지표에 가까워 고해상도 지구 관측에 유리하지만, 대기 저항이 커 궤도 유지가 중요한 설계 과제가 됩니다. 방사선 환경도 고도뿐 아니라 경사각과 SAA 통과 여부 등에 따라 따로 확인합니다. [ESA 초저궤도 안내][esa-vleo] · [NASA 우주 방사선 안내][nasa-radiation]
 
+# MEO (Medium Earth Orbit) - 지구 중궤도
 
+MEO는 LEO와 GEO 사이의 넓은 고도 범위를 가리킵니다. GPS나 Galileo 같은 위성항법 시스템이 대표적입니다. 위성이 방사선대와 겹치는 정도는 고도와 궤적에 따라 달라집니다. 방사선대에 노출되는 임무라면 포획 양성자와 전자에 따른 누적 선량, 단일사건효과와 내부 대전 위험을 검토합니다. [ESA 궤도 안내][esa-orbits] · [NOAA 지구 방사선대 안내][noaa-belts]
 
+# GEO (Geostationary Orbit) - 정지궤도
 
-# GEO (Geostationary orbit) - 정지궤도
-GEO는 지표면으로부터 약 35,786km 고도에 위치하며, 위성이 지구의 자전 주기와 동일한 속도로 공전하여 지상 기준으로는 항상 동일한 지점을 바라보는 특성을 갖습니다.
-정지궤도는 지구 적도 상공에 위치하며, 위성이 하루에 한 바퀴를 공전합니다.
-이 궤도는 통신, 방송, 기상 위성 등 지속적인 지상 관측이 필요한 용도에 이상적이며, 지상국 안테나를 고정된 방향으로 설정할 수 있어 운영이 안정적입니다.
-다만, 고도가 높기 때문에 통신 지연(latency)이 크고, 극지방 관측에는 한계가 있으며, 발사 비용이 높습니다.
-또한 GEO는 지구 자기장의 보호 효과가 약화되는 구간에 해당하여, LEO보다 고에너지 입자에 더 많이 노출됩니다.<br>
-위성이 GEO(정지궤도)에 진입하는 방법은 크게 두 가지로 나뉩니다.
-첫 번째는 화학 추진 방식으로, 위성을 GTO(정지 전이 궤도)에 올린 후 한 번의 고추력 엔진 점화로 GEO에 직접 진입하는 방식입니다.<br>
-두 번째는 전기 추진 방식으로, GTO에 진입한 후 저추력 전기 추진 엔진을 장시간에 걸쳐 지속적으로 분사하여 궤도를 점진적으로 상승시키는 방식입니다. 이 과정은 수개월에서 최대 반년까지 소요되며, 그동안 위성은 수백 차례 궤도를 순환하며 고도를 서서히 높이다가 GEO에 도달합니다.
-과거에는 빠른 궤도 진입이 가능한 화학 추진 방식이 주로 사용되었지만, 최근에는 발사 비용 절감과 연료 효율성을 이유로 전기 추진 방식의 채택이 증가하고 있습니다.
+GEO는 약 35,786 km 고도의 적도 원궤도입니다. 위성이 지구 자전과 같은 방향으로 항성일인 약 23시간 56분에 한 바퀴를 돌아, 지상에서는 같은 지점 위에 머무는 것처럼 보입니다. 통신, 방송, 기상 관측에 활용됩니다. [ESA 궤도 안내][esa-orbits]
+
+GEO에서는 태양 고에너지 입자 사건과 은하우주선에 따른 단일사건효과를 고려합니다. 또한 외측 방사선대의 위치와 강도는 변하며, GEO에서도 고에너지 전자가 관측됩니다. 이 전자는 위성 내부 절연체에 전하를 축적해 방전을 일으킬 수 있으므로, 반도체의 방사선 내성과 별도로 우주선 내부 대전 위험도 검토합니다. [NASA 임무 방사선 모델링 보고서][nasa-model] · [NOAA GOES 전자 플럭스 관측][noaa-goes]
 
 <br>
-<p align="center"> 
-  <img src="/assets/Articles/leogeo.webp" alt= "Van Allen belt(보라색 영역)와 지구 궤도" style="width: 70%;">
+<p align="center">
+  <img src="/assets/Articles/leogeo.webp" alt="지구 주변 방사선대와 위성 궤도의 개념도" style="width: 70%;">
 </p>
-
-<!-- 이미지 설명 -->
-<div align="center"> 
-<h5>Van Allen belt(보라색 영역)와 지구 궤도</h5>
-</div>
-
-
-### GTO (Geostationary transfer orbit) - 정지 전이 궤도
-Geostationary Transfer Orbit(GTO)은 위성을 정지궤도(GEO: Geostationary Earth Orbit)로 진입시키기 위한 중간 타원 궤도입니다. 이 궤도는 근지점은 저지구 궤도(LEO) 수준으로 낮고, 원지점은 정지궤도 고도인 약 35,786km에 이르는 타원 형태로 구성됩니다. 위성 발사체는 위성을 이 GTO의 근지점까지 진입시킵니다.<br> 그 후, 위성이 관성에 의해 정지 전이 궤도를 따라 원지점에 도달하면 위성 자체의 추진 장치를 통해 정지궤도에 진입합니다. 이 궤도 전이 방식은 일반적으로 호만 전이(Hohmann Transfer)를 활용하며, 가장 연료 효율적인 방식 중 하나로 알려져 있습니다.
-아래 이미지에서 노란색 타원은 GTO이며, 노란색 실선은 인공위성의 경로입니다. 
-<br>
-<p align="center"> 
-  <img src="/assets/Articles/gto.webp" alt= "Geostationary transfer orbit" style="width: 50%;">
-</p>
-
-<!-- 이미지 설명 -->
-<div align="center"> 
-<h5>Geostationary transfer orbit</h5>
-</div>
-
-
-# 궤도 별 방사선 내성(내방사선) 평가 항목
-
-LEO 궤도는 밴 앨런대의 차폐 효과에 크게 영향을 받습니다. 밴 앨런대는 태양 입자 이벤트(Solar Particle Events, SPE)의 영향을 현저히 줄이며, 은하우주선(Galactic Cosmic Rays, GCR)의 비율도 크게 낮춥니다.
-트랩된 입자(trapped particles)는 태양풍(solar wind)보다 더 높은 에너지를 가지게 되며, 이는 반도체에 문제를 일으킬 수 있는 수준입니다.<br>
-GEO 궤도는 특히 태양 플레어(solar flare) 발생 시 높은 방사선 위험에 노출됩니다. GEO는 밴 앨런대(Van Allen belts) 바깥에 위치하지만, 여전히 어느 정도의 자기권 차폐(shielding)의 영향을 받습니다.
-또한 GEO로 위성이 가기 위해선 GTO를 이용하여 진입하는데 이 때, 밴 앨런대를 통과하기 때문에
-비교적 많은 방사선을 받게 됩니다.
-자기권의 태양면은 지구로부터 약 65,000km까지이므로, GEO 궤도는 자기권의 영향 내에 있음을 의미합니다.
-밴 앨런 대는 GEO보다 낮은 고도기 때문에, GEO에서는 트랩된 입자(trapped particles)의 영향이 미미합니다.
-
-
-<br>
-
 <div align="center">
-
-| 항목                              | **LEO (Low Earth Orbit)**                                               | **GEO (Geosynchronous Orbit)**                           |
-| ------------------------------- | ----------------------------------------------------------------------- | -------------------------------------------------------- |
-| **주요 방사선원**                     | - 트랩된 입자 (양성자/전자)<br>- 밴 앨런대                                     | - 태양 플레어(SPE)<br>- 은하 우주선(GCR)                   |
-| **트랩된 입자 영향**                   | 매우 큼 (특히 SAA 및 극지방 통과 시)<br>→ SEE 유발 가능                                 | 거의 없음 (Van Allen 벨트 바깥 위치)                               |
-| **태양 플레어(Solar Proton Events)** | 자기권 차폐로 영향 적음<br>(단, 극지방이나 SAA 영향 있음)                                   | 주요 방사선원 (특히 flare 시 10MeV 이상 고에너지 입자 도달)                 |
-| **GCR (은하 우주선)**                | 자기권 영향으로 매우 적음                                                          | LEO 대비 6배 이상 강한 GCR 플럭스                              |
-| **TID (총 흡수선량)**                | - LEO-Zero: \~136 Rad<br>- LEO-ISS: \~430 Rad<br>- LEO-Polar: \~333 Rad | - GEO: \~5,930 Rad<br>- GTO(전이 궤도): \~59,630 Rad (가장 높음) |
-| **SEE 발생 원인**                   | 트랩된 양성자, 전자 (특히 SAA 구역)                                                 | 태양 플레어, GCR → 높은 에너지의 순간입자 충돌                        |
-| **우주선 LET 영향**                  | - Proton LET: 0.1 \~ 50 MeV 범위<br>- TID 영향 많음                           | - Proton LET: 10 \~ 100 MeV 이상<br>- SEE 영향이 주요 이슈        |
-| **차폐 필요성**                      | 중간 수준 (기본 패키징 차폐도 효과 있음)                                                | 고수준 차폐 필요 (≥5mm Al 권장)                                   |
-| **응용 사례**                       | ISS, CubeSat, 지구 관측 위성                                                  | 통신 위성, 정지 기상 위성, 군용위성                                    |
-
-\* TID 는 1년, 5mm 알류미늄 실딩 기준. <br>
+  <h5>지구 주변 방사선대와 위성 궤도의 개념도</h5>
 </div>
 
+## GTO (Geostationary Transfer Orbit) - 정지 전이 궤도
+
+GTO는 발사체가 위성을 최종 정지궤도(GEO)까지 직접 올리는 대신 투입할 수 있는 타원형 궤도입니다. 전형적인 GTO에서는 **근지점**이 지구 저궤도 수준이고 **원지점**은 정지궤도 고도인 약 35,786 km에 가깝습니다. 원지점 부근에서 위성이 진행 방향으로 속도를 높이면 반대편의 근지점이 올라가면서 궤도가 원형에 가까워집니다. 정지궤도에 도달하려면 필요한 경우 경사각도 줄여 적도면에 맞춥니다. [ESA 궤도 안내][esa-orbits]
+
+- **화학 추진**은 원지점 부근에서 한 번 또는 여러 번의 짧은 고추력 분사로 궤도를 원형화합니다. 두 원궤도가 같은 평면에 있고 분사가 순간적으로 이뤄진다고 가정하면, 중간의 타원 궤도를 이용하는 호만 전이로 기본 원리를 설명할 수 있습니다. 실제 임무에는 발사체가 투입한 궤도와 경사각 보정 조건도 반영합니다. [ESA 궤도 안내][esa-orbits] · [NASA 호만 전이 설명][nasa-hohmann]
+- **전기 추진**은 작은 추력을 오랫동안 가해 궤도 높이와 경사각을 점진적으로 조정합니다. 추진제 소모를 줄일 수 있지만, 정지궤도에 도달하기까지 더 오래 걸리는 경우가 많습니다. 전이 기간은 위성의 질량, 사용할 수 있는 전력, 최초 투입 궤도와 추진 계획에 따라 달라집니다. [NASA 전기 추진 GEO 진입 연구][nasa-transfer]
+
+**방사선 평가에서 GTO를 따로 보는 이유**는 전이 중 방사선대를 반복해서 통과할 수 있기 때문입니다. 특히 저추력으로 궤도를 올리면 방사선대에 머무는 시간이 길어질 수 있습니다. 실제 임무의 누적 선량을 평가하려면 전이 구간과 최종 GEO 운용 구간의 선량을 각각 계산해 합산합니다. [NASA 임무 방사선 모델링 보고서][nasa-model]
 
 <br>
-<br>
+<p align="center">
+  <img src="/assets/Articles/gto.webp" alt="타원형 정지 전이 궤도를 거쳐 정지궤도에 진입하는 개념도" style="width: 50%;">
+</p>
+<div align="center">
+  <h5>노란색 타원은 GTO, 흰색 점선 원은 GEO입니다. 두 궤도가 만나는 오른쪽 지점은 GTO의 원지점입니다.</h5>
+</div>
 
+# 궤도에 따른 방사선 내성 평가
 
-참고 문헌
->[1] R. L. Alena, Mission Radiation Environment Modeling and Analysis: Avionics Trade Study for GCD Rad-Neuro Project, NASA Technical Memorandum, NASA/TM-20220011775, NASA Ames Research Center, Aug. 2022.
+## 방사선원과 부품에 나타나는 영향
 
+포획 양성자·전자, 태양 고에너지 입자, 은하우주선은 방사선 **환경을 구성하는 입자 집단**입니다. TID, 변위 손상, SEE는 이 환경에서 부품에 나타날 수 있는 **영향**으로 구분해 평가합니다. [NASA 우주 방사선 안내][nasa-radiation] · [ECSS 방사선 내성 보증 표준][ecss-rha]
 
-<br>
+| 평가 항목 | 무엇을 평가하나 |
+| --- | --- |
+| **총 이온화 선량(TID)** | 임무 중 누적된 이온화 영향으로 부품 특성이 변하는지 평가합니다. 실리콘의 흡수선량은 rad(Si) 또는 Gy(Si)로 나타냅니다. |
+| **변위 손상(DD / TNID)** | 입자가 반도체 격자에 결함을 만들어 소자의 성능이 저하되는지 평가합니다. |
+| **단일사건효과(SEE)** | 개별 입자에 의해 발생하는 비트 오류(SEU), 래치업(SEL) 등의 민감도와 임무 중 발생률을 평가합니다. |
 
+SEE 분석에서 입자 **에너지(MeV)**와 **선형에너지전달(LET)**은 다른 물리량입니다. 실리콘에서의 질량 LET는 보통 MeV·cm²/mg로 표현합니다. SEE 발생률을 추정하려면 입자 환경과 함께 부품이 그 환경에 얼마나 민감한지 보여주는 시험 데이터가 필요합니다. [NASA 임무 방사선 모델링 보고서][nasa-model] · [NASA NAIRAS 모델 설명][nasa-let]
+
+## NASA 기준 임무의 TID 비교 예시
+
+다음 수치는 NASA가 설계 기준 임무를 비교하기 위해 **알루미늄 차폐 5 mm**를 가정해 계산한 예시입니다. LEO 세 사례의 고도는 모두 500 km로 같지만 경사각은 다릅니다. [NASA/TM-20220011775, 표 2·3][nasa-model]
+
+| NASA 기준 임무 | 연간 TID 예시 |
+| --- | ---: |
+| LEO, 경사각 0° | 136 rad(Si) |
+| LEO, ISS 유사 경사각 51° | 430 rad(Si) |
+| LEO, 극궤도 경사각 89° | 333 rad(Si) |
+| GEO 모델 | 약 6,000 rad(Si) |
+| GTO 모델 | 약 60,000 rad(Si) |
+
+GTO 수치는 **해당 전이 궤도에 1년간 머무른다고 가정한 비교값**입니다. 실제 정지궤도 진입 시의 전이 선량은 위성이 각 궤도 구간을 얼마나 오래 통과했는지에 따라 달라집니다. 표의 5 mm 역시 NASA 사례의 차폐 조건입니다. 실제 임무에서는 궤적과 기간, 부품 위치에서의 차폐를 반영해 선량과 입자 스펙트럼을 계산하고, 그 결과를 부품의 시험 데이터와 비교해 필요한 시험 수준과 설계 여유를 정합니다. [NASA 임무 방사선 모델링 보고서][nasa-model] · [ECSS 방사선 내성 보증 표준][ecss-rha]
+
+## 한눈에 보는 궤도별 방사선원과 평가 항목
+
+아래 표는 궤도별로 우선 확인할 방사선 환경과 평가 항목을 정리한 것입니다. 실제 시험 범위와 수준은 임무 기간, 경사각, 부품 위치의 차폐, 부품의 기능과 민감도에 따라 정합니다. [NASA 우주 방사선 안내][nasa-radiation] · [NOAA 지구 방사선대 안내][noaa-belts] · [ECSS 방사선 내성 보증 표준][ecss-rha]
+
+| 궤도 | 주로 확인할 방사선원 | 우선 검토할 평가 항목 |
+| --- | --- | --- |
+| **VLEO (초저궤도)** | 남대서양 이상대(SAA)를 통과할 때의 포획 양성자, 고경사각 궤도에서의 태양 고에너지 입자와 은하우주선(GCR) | 실제 궤적을 기준으로 **TID와 SEE**를 검토합니다. 이미지 센서 등 변위 손상에 민감한 부품은 **DD**도 확인합니다. |
+| **LEO (저궤도)** | SAA의 포획 양성자와 궤도에 따른 포획 전자. 고경사각에서는 태양 고에너지 입자와 GCR의 노출도 고려합니다. | **TID**, 양성자·중이온에 의한 **SEE**, 민감 부품의 **DD**를 검토합니다. |
+| **MEO (중궤도)** | 궤도가 방사선대와 겹치는 구간의 포획 전자·양성자, 태양 고에너지 입자와 GCR | 포획 입자에 의한 **TID와 DD**, 부품의 **SEE**를 검토합니다. 고에너지 전자에 많이 노출되는 경우 위성의 **내부 대전** 위험도 확인합니다. |
+| **GEO (정지궤도)** | 외측 방사선대의 고에너지 전자, 태양 고에너지 입자, GCR | 장기 운용에 따른 **TID**, 태양 고에너지 입자·GCR에 의한 **SEE**, 전자에 의한 **내부 대전**을 검토합니다. 민감 부품은 **DD**도 확인합니다. |
+| **GTO (정지 전이 궤도)** | 방사선대를 통과할 때 만나는 포획 양성자·전자. 전이 궤적과 체류 시간에 따라 노출량이 달라집니다. | 전이 구간의 **TID와 DD**를 산정해 최종 운용 궤도의 누적량에 더하고, 전이 중 **SEE** 위험도 따로 검토합니다. |
+
+내부 대전은 우주선 절연체에 전하가 쌓여 방전할 수 있는지를 보는 항목입니다. 표의 TID, DD, SEE는 전자부품 수준의 방사선 영향이며, 내부 대전은 우주선 수준에서 별도로 검토합니다. [NOAA GOES 전자 플럭스 관측][noaa-goes] · [ECSS 방사선 내성 보증 표준][ecss-rha]
+
+## 참고 자료
+
+- [ESA, Types of orbits][esa-orbits]
+- [ESA, Very Low Earth Orbit 안내][esa-vleo]
+- [NASA, Space Radiation Analysis Group][nasa-radiation]
+- [NASA/TM-20220011775, Mission Radiation Environment Modeling and Analysis][nasa-model]
+- [NASA, Electric Propulsion for Geostationary Orbit Insertion][nasa-transfer]
+- [NASA, Basics of Space Flight: Hohmann Transfer Orbits][nasa-hohmann]
+- [NOAA, Radiation Belts][noaa-belts] 및 [GOES Electron Flux][noaa-goes]
+- [ECSS-Q-ST-60-15C Rev.1, Radiation Hardness Assurance][ecss-rha]
+- [NASA CCMC, NAIRAS 3.0][nasa-let]
+
+[esa-orbits]: https://www.esa.int/articles/about-us/directorates/space-transportation/types-of-orbits
+[esa-vleo]: https://www.esa.int/Enabling_Support/Preparing_for_the_Future/Discovery_and_Preparation/ESA_boosts_efforts_to_launch_missions_into_Very_Low_Earth_Orbits
+[nasa-radiation]: https://srag.jsc.nasa.gov/SpaceRadiation/What/What.cfm
+[nasa-model]: https://ntrs.nasa.gov/api/citations/20220011775/downloads/Mission_Radiation_Modeling_STI.pdf
+[nasa-transfer]: https://ntrs.nasa.gov/api/citations/19950021306/downloads/19950021306.pdf
+[nasa-hohmann]: https://science.nasa.gov/learn/basics-of-space-flight/chapter4-1/
+[noaa-belts]: https://www.spaceweather.gov/phenomena/radiation-belts
+[noaa-goes]: https://www.spaceweather.gov/products/goes-electron-flux
+[ecss-rha]: https://ecss.nl/standard/ecss-q-st-60-15c-rev-1-radiation-hardness-assurance-20-march-2025/
+[nasa-let]: https://ccmc.gsfc.nasa.gov/models/NAIRAS~3.0/
 
 {% assign current_order = page.order | plus: 0 %}
 
