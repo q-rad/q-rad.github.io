@@ -1,0 +1,85 @@
+---
+layout: post
+title: "큐알티, AS/EN9100 인증 획득·우주항공 시험 확대"
+description: 큐알티가 국내 민간 시험소 최초로 AS/EN9100 인증을 획득했습니다. 확대된 우주·항공 신뢰성 시험과 함께 상업용 부품 업스크리닝, 펨토초 펄스 레이저 기반 방사선 평가를 제공합니다.
+date: 2026-10-28 00:00:00 +0900
+category: news
+permalink: /ko/news/:title.html
+lang: ko
+image: /assets/Articles/qrt-as-en9100.webp
+---
+
+# 큐알티, 국내 민간 시험소 최초 AS/EN9100 인증 획득
+
+<p style="color: #666666">2026년 10월 28일</p>
+
+<p style="text-align: center;">
+  <img src="/assets/Articles/qrt-as-en9100.webp"
+       alt="큐알티의 국내 민간 시험소 최초 AS/EN9100 인증 획득 안내"
+       style="width: 100%; max-width: 700px; height: auto;">
+</p>
+<p style="font-size: 10px; color: gray; text-align: center;">큐알티 AS/EN9100 인증 안내 이미지 (<a href="https://www.qrtkr.com/kr/customer/notice.php?bgu=view&amp;idx=353">큐알티 공식 공지</a>)</p>
+
+큐알티(QRT)는 국내 민간 시험소 최초로 항공우주 품질경영시스템 **AS/EN9100 인증**을 획득했습니다. 앞서 큐알티는 기존 우주용 부품 업스크리닝과 방사선 내성 평가에 더해, 부품 내부 이물과 기밀성부터 위성 탑재체의 발사·운용 환경 적합성까지 확인할 수 있도록 신뢰성 시험 서비스를 확대했습니다.
+
+## 기존 우주·항공 평가에 추가된 시험
+
+- **PIND (Particle Impact Noise Detection)** — 내부 공간이 있는 밀봉형 부품에 진동을 가하고, 이물이 패키지 내부에 부딪힐 때 생기는 신호를 분석합니다. 육안이나 X-ray로 찾기 어려운 이물을 비파괴 방식으로 검출합니다.
+- **Seal Test (기밀성 시험)** — 반도체 패키지와 밀봉형 전자부품의 누설 여부를 확인합니다. 큐알티는 NorCom 2020을 이용해 액체를 쓰지 않고 레이저로 비접촉 검사할 수 있습니다.
+- **클린룸 진동 시험** — ISO 14644-1 Class 8 클린룸에서 발사와 운용 중의 진동을 모사합니다. 시료가 입자에 오염될 가능성을 줄이면서 구조적 안정성을 확인합니다.
+- **Thermal Vacuum Test (열진공 시험)** — 고진공과 극한 온도 조건을 재현해 위성 탑재체와 같은 부품·모듈의 온도 분포, 국부 과열, 기능 안정성을 확인합니다.
+
+## 상업용 부품 선별부터 레이저 내방사선 평가까지
+
+큐알티는 우주용 부품의 신뢰성 평가와 함께 **상업용 전자부품(COTS)의 업스크리닝(Up-Screening)**도 제공합니다. 실제 임무에서 마주할 온도, 진동, 전기적 스트레스, 방사선 조건을 고려해 부품을 시험하고, 고객이 요구하는 성능과 신뢰성을 충족하는 부품을 선별합니다. 적용 요건을 충족하는 상업용 부품을 확보하면 부품 조달 비용과 납기 부담을 줄일 수 있습니다. [업스크리닝 서비스 자세히 보기](/ko/upscreen.html)
+
+**펨토초 펄스 레이저 기반 SEE (Single Event Effect)평가**는 개발 초기에 여러 부품 후보를 비교하거나 칩의 취약 영역을 찾는 데 활용할 수 있습니다. 레이저로 칩의 원하는 위치를 반복해서 조사할 수 있어, 초기 평가에 필요한 가속기 예약 대기와 시험 비용을 줄이는 데 도움이 됩니다. 중이온을 이용한 평가가 필요한 경우에도 레이저 결과를 바탕으로 우선 확인할 부품과 시험 조건을 좁혀 후속 시험을 효율적으로 계획할 수 있습니다. [레이저 평가 서비스 자세히 보기](/ko/pulsedlaser.html)
+
+## AS/EN9100 인증 범위
+
+AS/EN9100은 항공·우주·방산 분야의 품질경영시스템 규격입니다. 시험과 분석을 일관된 절차로 수행하고, 각 단계의 기록을 추적할 수 있는지를 평가합니다.
+
+큐알티의 인증은 본사를 포함한 국내 4개 사업장에 적용됩니다. 인증 범위에는 반도체·전자소자·전자부품의 신뢰성 시험, 전기시험, 고장분석, 구조분석 등이 포함됩니다. 인증 정보는 국제항공우주품질그룹(IAQG)의 공급업체 정보망인 OASIS에도 등재됐습니다.
+
+서비스와 인증에 대한 세부 내용은 [큐알티 우주·항공 신뢰성 시험 공지](https://www.qrtkr.com/kr/customer/notice.php?bgu=view&idx=323) 및 [AS/EN9100 인증 공지](https://www.qrtkr.com/kr/customer/notice.php?bgu=view&idx=353)를 참고하세요.
+
+{% comment %}
+뉴스 카테고리에서 현재 언어(page.lang) 기준으로 최신 5개 노출
+{% endcomment %}
+
+{% assign current_lang = page.lang | default: 'ko' %}
+
+{% assign news_candidates = site.posts
+  | where_exp: "p", "p.categories contains 'news'"
+  | where: "lang", current_lang
+  | where_exp: "p", "p.url != page.url"
+  | sort: "date"
+  | reverse
+%}
+
+{% assign news_list = news_candidates | slice: 0, 5 %}
+
+{% if news_list.size > 0 %}
+  <hr>
+  <br>
+  <h3>
+    {% if current_lang == 'en' %}
+      Related News
+    {% else %}
+      관련 뉴스
+    {% endif %}
+  </h3>
+
+  <ul class="related-news">
+    {% for post in news_list %}
+      <li>
+        <a href="{{ post.url | relative_url }}">
+          {{ post.title }}
+          <span class="news-date" style="margin-left:8px; color:#888;">
+            {{ post.date | date: "%Y-%m-%d" }}
+          </span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}

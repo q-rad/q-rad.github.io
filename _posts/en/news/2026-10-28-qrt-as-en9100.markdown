@@ -1,0 +1,85 @@
+---
+layout: post
+title: "QRT Earns AS/EN9100 Certification and Expands Aerospace Testing"
+description: QRT became the first private testing laboratory in Korea to earn AS/EN9100 certification. Its services include expanded aerospace reliability testing, up-screening of commercial components, and femtosecond pulsed laser testing for radiation effects.
+date: 2026-10-28 00:00:00 +0900
+category: news
+permalink: /en/news/:title.html
+lang: en
+image: /assets/Articles/qrt-as-en9100-en.webp
+---
+
+# QRT Becomes Korea’s First Private Testing Laboratory to Earn AS/EN9100 Certification
+
+<p style="color: #666666">October 28, 2026</p>
+
+<p style="text-align: center;">
+  <img src="/assets/Articles/qrt-as-en9100-en.webp"
+       alt="QRT announcement of AS/EN9100 certification, a first for a private testing laboratory in Korea"
+       style="width: 100%; max-width: 700px; height: auto;">
+</p>
+<p style="font-size: 10px; color: gray; text-align: center;">English adaptation of QRT’s certification banner (<a href="https://www.qrtkr.com/en/customer/notice.php?bgu=view&amp;idx=354">Official QRT notice</a>)</p>
+
+QRT became the first private testing laboratory in Korea to earn **AS/EN9100 certification** for its aerospace quality management system. QRT had already expanded its reliability testing services alongside its existing up-screening and radiation-hardness evaluation services. The additional tests check for loose particles and leaks inside component packages and help determine whether satellite payloads can withstand launch and operating conditions.
+
+## Tests Added to QRT’s Aerospace Testing Services
+
+- **PIND (Particle Impact Noise Detection)** — The test vibrates sealed components with an internal cavity and analyzes the signals made when loose particles strike the inside of the package. It can detect particles that are difficult to find by visual inspection or X-ray without damaging the component.
+- **Seal Test (Hermeticity Testing)** — This test checks for leaks in semiconductor packages and hermetically sealed electronic components. QRT uses the NorCom 2020 for noncontact laser inspection without liquids.
+- **Cleanroom Vibration Testing** — Testing in an ISO 14644-1 Class 8 cleanroom simulates vibration during launch and operation. The cleanroom helps limit particle contamination while the test assesses structural integrity.
+- **Thermal Vacuum Test** — The test recreates high-vacuum conditions and extreme temperatures to check temperature distribution, localized overheating, and functional stability in components and modules such as satellite payloads.
+
+## Commercial Component Up-Screening and Laser Radiation-Hardness Evaluation
+
+Alongside evaluating the reliability of space-grade components, QRT provides **up-screening of commercial off-the-shelf (COTS) electronic components**. QRT tests parts under conditions selected for the mission, including temperature, vibration, electrical stress, and radiation, to identify parts that meet the customer’s performance and reliability requirements. Using commercial parts that meet those requirements can help reduce procurement costs and lead times. [Learn more about up-screening](/en/upscreen.html)
+
+**Femtosecond pulsed laser testing for single-event effects (SEE)** helps teams compare candidate parts and find sensitive areas on a chip early in development. The laser can repeatedly target specific areas of the chip, helping reduce accelerator wait times and testing costs during initial evaluation. When heavy-ion testing is required, laser results can also help prioritize which parts and conditions to test next. [Learn more about laser evaluation](/en/pulsedlaser.html)
+
+## Scope of AS/EN9100 Certification
+
+AS/EN9100 is a quality management system standard for the aviation, space, and defense industries. It covers consistent testing and analysis procedures and the ability to trace records at each stage.
+
+QRT’s certification covers four sites in Korea, including its headquarters. Its scope includes reliability testing for semiconductors, electronic devices, and electronic components, as well as electrical testing, failure analysis, and structural analysis. QRT’s certification is listed in the Online Aerospace Supplier Information System (OASIS), operated by the International Aerospace Quality Group (IAQG).
+
+For more details, see QRT’s official notices on [space and aerospace reliability testing](https://www.qrtkr.com/en/customer/notice.php?bgu=view&idx=326) and [AS/EN9100 certification](https://www.qrtkr.com/en/customer/notice.php?bgu=view&idx=354).
+
+{% comment %}
+Show up to five recent news posts in the current language, excluding this post.
+{% endcomment %}
+
+{% assign current_lang = page.lang | default: 'en' %}
+
+{% assign news_candidates = site.posts
+  | where_exp: "p", "p.categories contains 'news'"
+  | where: "lang", current_lang
+  | where_exp: "p", "p.url != page.url"
+  | sort: "date"
+  | reverse
+%}
+
+{% assign news_list = news_candidates | slice: 0, 5 %}
+
+{% if news_list.size > 0 %}
+  <hr>
+  <br>
+  <h3>
+    {% if current_lang == 'en' %}
+      Related News
+    {% else %}
+      관련 뉴스
+    {% endif %}
+  </h3>
+
+  <ul class="related-news">
+    {% for post in news_list %}
+      <li>
+        <a href="{{ post.url | relative_url }}">
+          {{ post.title }}
+          <span class="news-date" style="margin-left:8px; color:#888;">
+            {{ post.date | date: "%Y-%m-%d" }}
+          </span>
+        </a>
+      </li>
+    {% endfor %}
+  </ul>
+{% endif %}
